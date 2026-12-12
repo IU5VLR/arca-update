@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCA — Il data center siamo noi</title>
+<meta name="description" content="ARCA tiene i tuoi file al sicuro su tutti i tuoi dispositivi, senza server di nessuno. Scarica per Android, Windows e Linux.">
+<style>
+  :root { --bg:#07090C; --card:#0D1117; --line:#1E2A33; --g:#2EE58A; --g2:#1FAF68; --t:#E8EDF2; --m:#9AA6B4; --d:#5E6B78; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--t); font:16px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
+  a { color:var(--g); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; gap:14px; height:64px; }
+  header b { letter-spacing:.32em; font-size:18px; }
+  header nav { margin-left:auto; display:flex; gap:22px; font-size:14px; }
+  header nav a { color:var(--m); text-decoration:none; }
+  header nav a:hover { color:var(--g); }
+  .hero { padding:84px 0 64px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
+  .kick { color:var(--g); font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+  h1 { font-size:58px; line-height:1.04; margin:14px 0 20px; font-weight:800; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--g); }
+  .lead { color:var(--m); font-size:19px; max-width:34em; }
+  .cta { margin-top:30px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .btn { display:inline-block; background:var(--g); color:#04120A; font-weight:800; text-decoration:none; padding:15px 26px; border:1px solid var(--g); }
+  .btn:hover { background:#5BF0A6; }
+  .btn small { font-weight:600; opacity:.7; margin-left:6px; }
+  .ghost { color:var(--t); text-decoration:none; padding:15px 22px; border:1px solid var(--line); }
+  .ghost:hover { border-color:var(--g); color:var(--g); }
+  .note { color:var(--d); font-size:13px; margin-top:12px; }
+  /* the slices picture */
+  .loom { border:1px solid var(--line); background:var(--card); padding:22px; }
+  .file { border:1px solid var(--g2); padding:14px; font-weight:700; display:flex; justify-content:space-between; }
+  .file span { color:var(--m); font-weight:500; font-size:13px; }
+  .slices { display:grid; grid-template-columns:repeat(16,1fr); gap:3px; margin:16px 0; }
+  .slices i { height:22px; background:var(--g); opacity:.25; animation:fly 3.2s infinite; }
+  @keyframes fly { 0%,20% { opacity:.25; transform:none; } 50% { opacity:1; transform:translateY(-4px); } 80%,100% { opacity:.55; transform:none; } }
+  .devs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .dev { border:1px solid var(--line); padding:10px; font-size:12px; color:var(--m); }
+  .dev b { display:block; color:var(--t); font-size:13px; margin-bottom:6px; }
+  .dots { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; }
+  .dots i { height:7px; background:var(--g); opacity:.85; }
+  .dots i.o { opacity:.12; }
+  .world { margin-top:8px; border:1px dashed var(--g2); padding:10px; font-size:12px; color:var(--m); display:flex; gap:10px; align-items:center; }
+  .world .dots { flex:1; grid-template-columns:repeat(24,1fr); }
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h2 { font-size:34px; margin-bottom:10px; letter-spacing:-.01em; }
+  .sub { color:var(--m); max-width:46em; margin-bottom:34px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); padding:24px; }
+  .card h3 { font-size:18px; margin-bottom:8px; }
+  .card p { color:var(--m); font-size:15px; }
+  .num { color:var(--g); font-weight:800; font-size:13px; letter-spacing:.15em; margin-bottom:10px; display:block; }
+  .big { font-size:42px; font-weight:800; color:var(--g); line-height:1; margin-bottom:6px; }
+  .dl .card { display:flex; flex-direction:column; }
+  .dl .card .btn { margin-top:auto; text-align:center; }
+  .dl ol { color:var(--m); font-size:14px; padding-left:18px; margin:12px 0 20px; }
+  .dl li { margin:4px 0; }
+  code { background:#000; border:1px solid var(--line); padding:1px 6px; font-size:12.5px; color:var(--t); word-break:break-all; }
+  .mine { border-color:var(--g); }
+  .quote { font-size:26px; line-height:1.4; max-width:30em; }
+  .quote span { color:var(--g); }
+  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--d); font-size:13px; }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; padding-top:48px; } h1 { font-size:40px; }
+    .grid3 { grid-template-columns:1fr; } header nav { display:none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="#0D1117" stroke="#2EE58A" stroke-width="2.4"/><circle cx="15" cy="15" r="5.6" fill="#2EE58A"/></svg>
+  <b>ARCA</b>
+  <nav><a href="#come">Come funziona</a><a href="#perche">Perché</a><a href="#scarica">Scarica</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <div class="kick">Una rete, non un cloud</div>
+    <h1>Il data center<br><em>siamo noi.</em></h1>
+    <p class="lead">ARCA tiene i tuoi file al sicuro su tutti i tuoi dispositivi — PC, telefono, tablet — senza il server di nessuno. Ogni file viene tagliato in tante piccole fettine cifrate e sparso tra i tuoi dispositivi e il mondo: se uno si rompe, gli altri lo ricompongono.</p>
+    <div class="cta" id="main-btn">
+      <a class="btn" href="#scarica">Scarica ARCA</a>
+      <a class="ghost" href="#come">Come funziona</a>
+    </div>
+    <p class="note" id="main-text">Gratis per famiglia e amici · Android, Windows, Linux</p>
+  </div>
+  <div class="loom" aria-hidden="true">
+    <div class="file">Contratto firmato.pdf <span>2,4 MB</span></div>
+    <div class="slices" id="slices"></div>
+    <div class="devs">
+      <div class="dev"><b>PC</b><div class="dots" data-on="9"></div></div>
+      <div class="dev"><b>Telefono</b><div class="dots" data-on="7"></div></div>
+      <div class="dev"><b>Tablet</b><div class="dots" data-on="6"></div></div>
+      <div class="dev"><b>Portatile</b><div class="dots" data-on="8"></div></div>
+    </div>
+    <div class="world"><b style="color:#E8EDF2">Mondo</b><div class="dots" data-on="17" data-n="24"></div></div>
+  </div>
+</div>
+
+<section id="come"><div class="wrap">
+  <h2>Come funziona</h2>
+  <p class="sub">Niente copie intere sparse ovunque, niente abbonamento a un'azienda che custodisce i tuoi dati. Solo matematica.</p>
+  <div class="grid3">
+    <div class="card"><span class="num">01 · AFFETTA</span><h3>Il file diventa fettine</h3><p>Ogni file che metti in ARCA viene tagliato in pezzi più piccoli di 1 MB e cifrato sul tuo dispositivo, prima di partire. Nessuno, nemmeno chi li ospita, può leggerli.</p></div>
+    <div class="card"><span class="num">02 · SPARGE</span><h3>La casa e il mondo</h3><p>Le fettine si dividono tra i tuoi dispositivi (la tua «casa») e quelli degli altri utenti ARCA (il «mondo»). In cambio, il tuo dispositivo custodisce fettine altrui che non può aprire.</p></div>
+    <div class="card"><span class="num">03 · RICOMPONE</span><h3>Si rompe un telefono? Pazienza.</h3><p>Ne bastano alcune per ricostruire il file: se un dispositivo si rompe, si perde o viene rubato, gli altri ricompongono tutto da soli, anche dall'altra parte del mondo.</p></div>
+  </div>
+</div></section>
+
+<section id="perche"><div class="wrap">
+  <p class="quote">Come chiunque entrava nell'arca era al sicuro, <span>ogni file che entra in ARCA è al sicuro</span> — anche se il diluvio porta via un dispositivo.</p>
+  <div class="grid3" style="margin-top:40px">
+    <div class="card"><div class="big">0</div><h3>server centrali</h3><p>Nessuna azienda da cui dipendere, nessun data center che può chiudere, spegnersi o alzare i prezzi.</p></div>
+    <div class="card"><div class="big">½</div><h3>dello spazio, con 3 dispositivi</h3><p>Ogni dispositivo tiene solo una parte delle fettine: con tre dispositivi ognuno occupa circa metà di una copia intera, e più ne aggiungi meno occupa ciascuno.</p></div>
+    <div class="card"><div class="big">2/3</div><h3>firme per aggiornare</h3><p>Ogni versione è firmata con due chiavi su tre: un dispositivo installa un aggiornamento solo dopo averle controllate.</p></div>
+  </div>
+</div></section>
+
+<section id="scarica"><div class="wrap dl">
+  <h2 id="main-title">Scarica ARCA</h2>
+  <p class="sub">Installala su ogni tuo dispositivo: più dispositivi, più sicurezza e meno spazio occupato su ciascuno. Poi si aggiorna da sola.</p>
+  <div class="grid3">
+    <div class="card" id="c-apk"><span class="num">ANDROID</span><h3>Telefoni e tablet</h3><p>Android 10 o più recente.</p>
+      <ol><li>Apri il file scaricato.</li><li>Se Android lo chiede, consenti l'installazione da questa fonte.</li><li>Tocca <b>Installa</b>.</li></ol>
+      <a class="btn dl-a" href="#">Scarica l'APK</a></div>
+    <div class="card" id="c-msi"><span class="num">WINDOWS</span><h3>PC Windows 10 e 11</h3><p>64 bit.</p>
+      <ol><li>Apri il file scaricato.</li><li>Se compare «Windows ha protetto il PC», scegli <b>Ulteriori informazioni → Esegui comunque</b>.</li><li>Segui l'installazione.</li></ol>
+      <a class="btn dl-a" href="#">Scarica l'MSI</a></div>
+    <div class="card" id="c-rpm"><span class="num">LINUX</span><h3>openSUSE e Fedora</h3><p>PC a 64 bit, pacchetto RPM.</p>
+      <ol><li>Apri il terminale nella cartella dello scaricato.</li><li>openSUSE: <code id="zy">sudo zypper install --allow-unsigned-rpm ./arca-….rpm</code></li><li>Fedora: <code id="dn">sudo dnf install ./arca-….rpm</code></li></ol>
+      <a class="btn dl-a" href="#">Scarica l'RPM</a></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><span class="num">PRIMO DISPOSITIVO</span><p>Installa ARCA e crea la tua casa.</p></div>
+    <div class="card"><span class="num">GLI ALTRI</span><p>Scegli «Unisciti a una casa» e inquadra il codice QR che ti mostra il primo.</p></div>
+    <div class="card"><span class="num">DA QUEL MOMENTO</span><p>I dispositivi si trovano da soli e le fettine viaggiano senza che tu faccia niente.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">ARCA · progetto di IU5VLR · tutte le versioni: <a id="rel" href="https://github.com/IU5VLR/arca-update/releases">github.com/IU5VLR/arca-update</a></div></footer>
+
+<script>
+(function () {
+  // the slices picture: lit one after another
+  var s = document.getElementById("slices");
+  for (var i = 0; i < 32; i++) { var b = document.createElement("i"); b.style.animationDelay = (i * 0.09) + "s"; s.appendChild(b); }
+  document.querySelectorAll(".dots").forEach(function (d) {
+    var n = +(d.dataset.n || 18), on = +d.dataset.on;
+    for (var i = 0; i < n; i++) { var b = document.createElement("i"); if ((i * 7) % n >= on) b.className = "o"; d.appendChild(b); }
+  });
+
+  var REPO = "IU5VLR/arca-update";
+  var PAGE = "https://github.com/" + REPO + "/releases/latest";
+  var ua = navigator.userAgent;
+  var mine = /Android/i.test(ua) ? "apk" : /Windows/i.test(ua) ? "msi" : /Linux|X11/i.test(ua) ? "rpm" : "";
+  var names = { apk: "Android", msi: "Windows", rpm: "Linux" };
+  function mb(b) { return (b / 1048576).toFixed(0) + " MB"; }
+  function set(kind, a) {
+    var card = document.getElementById("c-" + kind);
+    var link = card.querySelector("a.dl-a");
+    link.href = a ? a.browser_download_url : PAGE;
+    if (a) link.innerHTML += " <small>" + mb(a.size) + "</small>";
+    if (kind === mine) card.classList.add("mine");
+    if (kind === "rpm" && a) {
+      document.getElementById("zy").textContent = "sudo zypper install --allow-unsigned-rpm ./" + a.name;
+      document.getElementById("dn").textContent = "sudo dnf install ./" + a.name;
+    }
+  }
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (rel) {
+      var found = {};
+      (rel.assets || []).forEach(function (a) {
+        var m = a.name.match(/\.(apk|msi|rpm)$/i);
+        if (m) found[m[1].toLowerCase()] = a;
+      });
+      ["apk", "msi", "rpm"].forEach(function (k) { set(k, found[k] || null); });
+      var v = (rel.name || rel.tag_name || "").replace(/^v/, "");
+      document.getElementById("main-title").textContent = "Scarica " + (v.indexOf("ARCA") === 0 ? v : "ARCA " + v);
+      var a = mine && found[mine];
+      if (a) {
+        document.getElementById("main-btn").innerHTML = '<a class="btn" href="' + a.browser_download_url + '">Scarica per ' + names[mine] + ' <small>' + mb(a.size) + '</small></a><a class="ghost" href="#scarica">Altri dispositivi</a>';
+        document.getElementById("main-text").textContent = "Versione " + v + " · gratis per famiglia e amici";
+      }
+    })
+    .catch(function () { ["apk", "msi", "rpm"].forEach(function (k) { set(k, null); }); });
+})();
+</script>
+</body>
+</html>
